@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encar — каталог автомобилей</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('encar-theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <a href="#" class="logo">Encar<span>Catalog</span></a>
+        <nav class="nav">
+          <a href="#catalog">Каталог</a>
+          <a href="https://www.encar.com/dc/dc_carsearchlist.do?carType=kor" target="_blank" rel="noopener">Encar.com</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Тема: светлая / тёмная">
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☽</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">Премиальный подбор · Корея</p>
+        <h1 class="hero__title">Найдите автомобиль мечты</h1>
+        <p class="hero__subtitle">
+          Актуальные объявления с Encar: марка, модель, год, пробег и цена — в удобной сетке карточек.
+        </p>
+        <a href="#catalog" class="btn btn--primary">Смотреть каталог</a>
+      </div>
+    </section>
+
+    <section class="stats" id="stats">
+      <div class="stats__grid">
+        <div class="stat">
+          <span class="stat__value" id="statShown">—</span>
+          <span class="stat__label">В каталоге</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="statTotal">—</span>
+          <span class="stat__label">На рынке (по запросу)</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value stat__value--sm" id="statUpdated">—</span>
+          <span class="stat__label">Обновление данных</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="catalog__head">
+        <h2 class="catalog__title">Каталог</h2>
+        <p class="catalog__lead">Фильтры по марке, модели и году — как на витрине премиального дилера.</p>
+      </div>
+
+      <div class="filters">
+        <div class="filters__row">
+          <label class="field">
+            <span class="field__label">Марка</span>
+            <select id="filterBrand" class="field__input">
+              <option value="">Все марки</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Модель</span>
+            <select id="filterModel" class="field__input">
+              <option value="">Все модели</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Год от</span>
+            <select id="filterYearFrom" class="field__input">
+              <option value="">—</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Год до</span>
+            <select id="filterYearTo" class="field__input">
+              <option value="">—</option>
+            </select>
+          </label>
+        </div>
+        <p class="filters__hint" id="filterResult">Загрузка…</p>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <nav class="pagination" id="pagination" aria-label="Страницы каталога" hidden></nav>
+    </section>
+
+    <footer class="footer">
+      <p>Данные обновляются автоматически раз в сутки. Источник: <a href="https://www.encar.com" target="_blank" rel="noopener">Encar</a>.</p>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
